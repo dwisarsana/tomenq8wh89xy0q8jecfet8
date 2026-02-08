@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import '../../core/widgets/tome_scaffold.dart';
-import '../../core/widgets/top_context_bar.dart';
+import '../../core/widgets/tome_scaffold.dart';
 import '../../core/widgets/floating_dock_nav.dart';
 import '../../core/widgets/adaptive_glass_surface.dart';
 import '../../core/widgets/primary_cta_button.dart';
@@ -19,11 +19,10 @@ class CreateHubScreen extends StatelessWidget {
     return TomeScaffold(
       body: CustomScrollView(
         slivers: [
-          const SliverToBoxAdapter(
-            child: TopContextBar(
-              title: "Good Evening, Creative",
-              trailing: Icon(CupertinoIcons.settings, color: Colors.white),
-            ),
+          const CupertinoSliverNavigationBar(
+            largeTitle: Text("Create", style: TextStyle(color: Colors.white)),
+            backgroundColor: Colors.transparent,
+            border: null,
           ),
           SliverPadding(
             padding: const EdgeInsets.all(24.0),
@@ -31,9 +30,7 @@ class CreateHubScreen extends StatelessWidget {
               delegate: SliverChildListDelegate([
                 _buildHeroComposer(context),
                 const SizedBox(height: 32),
-                Text("Quick Modes", style: TomeTextStyles.headline),
-                const SizedBox(height: 16),
-                _buildQuickModes(context),
+
                 const SizedBox(height: 32),
                 Text("Trending Styles", style: TomeTextStyles.headline),
                 const SizedBox(height: 16),
@@ -44,14 +41,7 @@ class CreateHubScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: FloatingDockNav(
-        selectedIndex: 0,
-        onItemSelected: (index) {
-          if (index == 1) Navigator.pushReplacementNamed(context, '/projects');
-          if (index == 2) Navigator.pushReplacementNamed(context, '/explore');
-          if (index == 3) Navigator.pushReplacementNamed(context, '/profile');
-        },
-      ),
+
     );
   }
 
@@ -78,40 +68,6 @@ class CreateHubScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildQuickModes(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: _ModeCard(
-            title: "Text to Image",
-            icon: CupertinoIcons.text_cursor,
-            color: TomeColors.electricAzure,
-            onTap: () {
-              final ctrl = context.read<CreateController>();
-              ctrl.clearDraft();
-              ctrl.setMode(GenerationMode.textToImage);
-              Navigator.pushNamed(context, '/composer');
-            },
-          ),
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: _ModeCard(
-            title: "Image to Image",
-            icon: CupertinoIcons.photo,
-            color: TomeColors.auroraViolet,
-            onTap: () {
-              final ctrl = context.read<CreateController>();
-              ctrl.clearDraft();
-              ctrl.setMode(GenerationMode.imageToImage);
-              Navigator.pushNamed(context, '/composer');
-            },
-          ),
-        ),
-      ],
     );
   }
 
@@ -161,44 +117,6 @@ class CreateHubScreen extends StatelessWidget {
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-class _ModeCard extends StatelessWidget {
-  final String title;
-  final IconData icon;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _ModeCard({
-    required this.title,
-    required this.icon,
-    required this.color,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AdaptiveGlassSurface(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.2),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: color, size: 28),
-            ),
-            const SizedBox(height: 12),
-            Text(title, style: TomeTextStyles.label.copyWith(fontSize: 12), textAlign: TextAlign.center),
-          ],
-        ),
       ),
     );
   }

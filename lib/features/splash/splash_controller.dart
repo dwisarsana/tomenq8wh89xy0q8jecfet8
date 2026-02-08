@@ -12,7 +12,7 @@ class SplashController extends ChangeNotifier {
 
     final profile = _userRepository.getProfile();
     if (profile.onboardingDone) {
-      return '/create';
+      return '/main';
     } else {
       return '/onboarding';
     }

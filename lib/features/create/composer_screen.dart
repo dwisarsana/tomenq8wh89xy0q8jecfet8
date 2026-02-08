@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import '../../core/widgets/tome_scaffold.dart';
-import '../../core/widgets/top_context_bar.dart';
 import '../../core/widgets/segmented_mode_switch.dart';
 import '../../core/widgets/prompt_editor_card.dart';
 import '../../core/widgets/style_mood_grid.dart';
@@ -53,10 +52,11 @@ class _ComposerScreenState extends State<ComposerScreen> {
           safeArea: true,
           body: Column(
             children: [
-              TopContextBar(
-                title: "New Creation",
-                showBack: true,
-                onBack: () => Navigator.pop(context),
+              const CupertinoNavigationBar(
+                middle: Text("New Creation", style: TextStyle(color: Colors.white)),
+                backgroundColor: Colors.transparent,
+                border: null,
+                leading: CupertinoNavigationBarBackButton(color: Colors.white),
               ),
 
               Expanded(

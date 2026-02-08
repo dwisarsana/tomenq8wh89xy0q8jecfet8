@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import '../../core/widgets/tome_scaffold.dart';
-import '../../core/widgets/top_context_bar.dart';
-import '../../core/widgets/floating_dock_nav.dart';
 import '../../core/widgets/adaptive_glass_surface.dart';
 import '../../core/theme/tome_text_styles.dart';
 
@@ -11,13 +10,17 @@ class ExploreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TomeScaffold(
-      body: Column(
-        children: [
-          const TopContextBar(title: "Explore Inspiration"),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
-              children: [
+      body: CustomScrollView(
+        slivers: [
+          const CupertinoSliverNavigationBar(
+            largeTitle: Text("Explore", style: TextStyle(color: Colors.white)),
+            backgroundColor: Colors.transparent,
+            border: null,
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+            sliver: SliverList(
+              delegate: SliverChildListDelegate([
                 _buildSectionHeader("Trending Now"),
                 const SizedBox(height: 16),
                 _buildTrendingCarousel(),
@@ -25,20 +28,13 @@ class ExploreScreen extends StatelessWidget {
                 _buildSectionHeader("Prompt Starters"),
                 const SizedBox(height: 16),
                 _buildPromptStarters(),
-              ],
+              ]),
             ),
           ),
         ],
       ),
-      bottomNavigationBar: FloatingDockNav(
-        selectedIndex: 2,
-        onItemSelected: (index) {
-          if (index == 0) Navigator.pushReplacementNamed(context, '/create');
-          if (index == 1) Navigator.pushReplacementNamed(context, '/projects');
-          if (index == 3) Navigator.pushReplacementNamed(context, '/profile');
-        },
-      ),
     );
+
   }
 
   Widget _buildSectionHeader(String title) {

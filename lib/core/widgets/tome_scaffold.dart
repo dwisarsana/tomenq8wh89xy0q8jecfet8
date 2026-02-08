@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../theme/tome_colors.dart';
 import '../theme/tome_gradients.dart';
 
@@ -16,7 +17,9 @@ class TomeScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
       extendBody: true, // For floating nav
       backgroundColor: TomeColors.midnightGraphite,
       body: Stack(
@@ -54,6 +57,7 @@ class TomeScaffold extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: bottomNavigationBar,
+      ),
     );
   }
 }

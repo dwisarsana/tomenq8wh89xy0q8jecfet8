@@ -7,7 +7,8 @@ import '../features/create/preview_screen.dart';
 import '../features/create/result_studio_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/explore/explore_screen.dart';
-import '../features/profile/profile_screen.dart';
+import '../features/settings/settings_screen.dart';
+import '../features/home/main_screen.dart';
 
 class AppRoutes {
   static const String splash = '/';
@@ -19,6 +20,7 @@ class AppRoutes {
   static const String projects = '/projects';
   static const String explore = '/explore';
   static const String profile = '/profile';
+  static const String main = '/main';
 
   static Map<String, WidgetBuilder> get routes => {
     splash: (_) => const SplashScreen(),
@@ -29,6 +31,7 @@ class AppRoutes {
     result: (_) => const ResultStudioScreen(),
     projects: (_) => const ProjectsScreen(),
     explore: (_) => const ExploreScreen(),
-    profile: (_) => const ProfileScreen(),
+    profile: (_) => const SettingsScreen(),
+    main: (_) => const MainScreen(),
   };
 }

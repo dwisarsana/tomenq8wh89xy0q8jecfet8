@@ -2,26 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import '../../core/widgets/tome_scaffold.dart';
-import '../../core/widgets/top_context_bar.dart';
-import '../../core/widgets/floating_dock_nav.dart';
 import '../../core/widgets/adaptive_glass_surface.dart';
 import '../../core/theme/tome_text_styles.dart';
 import '../../core/theme/tome_colors.dart';
-import 'profile_controller.dart';
+import '../profile/profile_controller.dart';
 import '../../core/widgets/toast_bridge.dart';
 
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return TomeScaffold(
-      body: Column(
-        children: [
-          const TopContextBar(title: "My Profile"),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+      // Padding is handled by ListView to avoid overlap with bottom nav
+      body: CustomScrollView(
+        slivers: [
+          const CupertinoSliverNavigationBar(
+            largeTitle: Text("Settings", style: TextStyle(color: Colors.white)),
+            backgroundColor: Colors.transparent,
+            border: null,
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+            sliver: SliverToBoxAdapter(
               child: Consumer<ProfileController>(
                 builder: (context, controller, _) {
                   final profile = controller.profile;
@@ -102,14 +105,6 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: FloatingDockNav(
-        selectedIndex: 3,
-        onItemSelected: (index) {
-          if (index == 0) Navigator.pushReplacementNamed(context, '/create');
-          if (index == 1) Navigator.pushReplacementNamed(context, '/projects');
-          if (index == 2) Navigator.pushReplacementNamed(context, '/explore');
-        },
-      ),
     );
   }
 
@@ -142,6 +137,13 @@ class ProfileScreen extends StatelessWidget {
             value: value,
             onChanged: onChanged,
             activeColor: TomeColors.electricAzure,
+            // Configure track color for iOS style toggle
+            trackColor: WidgetStateProperty.resolveWith<Color>((states) {
+               if (states.contains(WidgetState.selected)) {
+                 return TomeColors.electricAzure;
+               }
+               return Colors.grey.shade800; // Inactive color
+            }),
           ),
         ],
       ),

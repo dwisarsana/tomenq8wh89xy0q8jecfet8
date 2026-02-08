@@ -6,6 +6,9 @@ class ProjectsController extends ChangeNotifier {
   final GenerationRepository _repository;
 
   List<GenerationItem> _items = [];
+  bool _isLoading = false;
+
+  bool get isLoading => _isLoading;
 
   ProjectsController(this._repository) {
     _loadItems();
@@ -13,8 +16,15 @@ class ProjectsController extends ChangeNotifier {
 
   List<GenerationItem> get items => _items;
 
-  void _loadItems() {
+  Future<void> _loadItems() async {
+    _isLoading = true;
+    notifyListeners();
+    
+    // Simulate network delay for skeleton effect
+    await Future.delayed(const Duration(milliseconds: 1500));
+
     _items = _repository.getHistory();
+    _isLoading = false;
     notifyListeners();
   }
 
@@ -23,7 +33,7 @@ class ProjectsController extends ChangeNotifier {
     _loadItems();
   }
 
-  void refresh() {
-    _loadItems();
+  Future<void> refresh() async {
+    await _loadItems();
   }
 }

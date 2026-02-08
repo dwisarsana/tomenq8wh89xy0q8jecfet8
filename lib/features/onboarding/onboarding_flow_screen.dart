@@ -45,7 +45,7 @@ class _OnboardingFlowScreenState extends State<OnboardingFlowScreen> {
     if (controller.currentIndex == controller.totalSteps - 1) {
       await controller.nextStep(); // Saves data
       if (!mounted) return;
-      Navigator.of(context).pushReplacementNamed('/create');
+      Navigator.of(context).pushReplacementNamed('/main');
     } else {
       controller.nextStep();
       _textController.clear(); // Clear text for next step if it's text input (though only step 1 is)
@@ -73,10 +73,21 @@ class _OnboardingFlowScreenState extends State<OnboardingFlowScreen> {
               children: [
                 const SizedBox(height: 40),
                 // Progress
-                LinearProgressIndicator(
-                  value: (controller.currentIndex + 1) / controller.totalSteps,
-                  backgroundColor: Colors.white10,
-                  color: TomeColors.electricAzure,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(controller.totalSteps, (index) {
+                    final isActive = index == controller.currentIndex;
+                    return AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                      width: isActive ? 20 : 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: isActive ? Colors.white : Colors.white24,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    );
+                  }),
                 ),
                 const SizedBox(height: 12),
                 Text(

@@ -57,8 +57,8 @@ class FloatingDockNav extends StatelessWidget {
                 onTap: () => onItemSelected(2),
               ),
               _DockItem(
-                icon: CupertinoIcons.person_circle,
-                label: 'Profile',
+                icon: CupertinoIcons.settings,
+                label: 'Settings',
                 isSelected: selectedIndex == 3,
                 onTap: () => onItemSelected(3),
               ),

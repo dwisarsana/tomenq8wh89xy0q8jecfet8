@@ -10,7 +10,7 @@ class TomeApp extends StatelessWidget {
     return MaterialApp(
       title: 'Tome AI',
       debugShowCheckedModeBanner: false,
-      theme: TomeTheme.darkTheme,
+      theme: TomeTheme.darkTheme.copyWith(platform: TargetPlatform.iOS),
       initialRoute: AppRoutes.splash,
       routes: AppRoutes.routes,
     );

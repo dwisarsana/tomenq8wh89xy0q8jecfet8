@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import '../../core/widgets/tome_scaffold.dart';
-import '../../core/widgets/top_context_bar.dart';
 import '../../core/widgets/result_action_strip.dart';
 import '../../core/widgets/primary_cta_button.dart';
 import '../../core/widgets/secondary_ghost_button.dart';
@@ -70,12 +70,13 @@ class ResultStudioScreen extends StatelessWidget {
     );
 
     return TomeScaffold(
+      safeArea: true,
       body: Column(
         children: [
-          TopContextBar(
-            title: "Result Studio",
-            showBack: true, // Optional, usually we want Finish/Regenerate
-            onBack: () => Navigator.pop(context),
+          const CupertinoNavigationBar(
+            middle: Text("Result Studio", style: TextStyle(color: Colors.white)),
+            backgroundColor: Colors.transparent,
+            border: null,
           ),
 
           Expanded(
@@ -146,7 +147,7 @@ class ResultStudioScreen extends StatelessWidget {
                             onPressed: () {
                               // Clear draft and go home
                               controller.clearDraft();
-                              Navigator.pushNamedAndRemoveUntil(context, '/create', (route) => false);
+                              Navigator.pushNamedAndRemoveUntil(context, '/main', (route) => false);
                             },
                           ),
                         ),

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../theme/tome_colors.dart';
 import '../theme/tome_text_styles.dart';
 import '../theme/tome_gradients.dart';
 import '../theme/tome_radius.dart';
 import '../theme/tome_shadows.dart';
 
-class PrimaryCTAButton extends StatelessWidget {
+class PrimaryCTAButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
   final bool isLoading;
@@ -20,23 +21,76 @@ class PrimaryCTAButton extends StatelessWidget {
   });
 
   @override
+  State<PrimaryCTAButton> createState() => _PrimaryCTAButtonState();
+}
+
+class _PrimaryCTAButtonState extends State<PrimaryCTAButton> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 100),
+      lowerBound: 0.0,
+      upperBound: 0.1, // Scale down to 0.95
+    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onTapDown(TapDownDetails details) {
+    if (widget.onPressed == null || widget.isLoading) return;
+    HapticFeedback.lightImpact();
+    _controller.forward();
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    if (widget.onPressed == null || widget.isLoading) return;
+    _controller.reverse();
+    widget.onPressed?.call();
+  }
+
+  void _onTapCancel() {
+    if (widget.onPressed == null || widget.isLoading) return;
+    _controller.reverse();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      width: isFullWidth ? double.infinity : null,
-      height: 56,
-      decoration: BoxDecoration(
-        gradient: onPressed != null ? TomeGradients.primaryButton : null,
-        color: onPressed == null ? TomeColors.glassWhiteLow : null,
-        borderRadius: TomeRadius.large,
-        boxShadow: onPressed != null ? TomeShadows.glow : [],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: isLoading ? null : onPressed,
-          borderRadius: TomeRadius.large,
+    return GestureDetector(
+      onTapDown: _onTapDown,
+      onTapUp: _onTapUp,
+      onTapCancel: _onTapCancel,
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) => Transform.scale(
+          scale: 1.0 - _controller.value * 0.05, // 1.0 to 0.95
+          child: Opacity(
+            opacity: 1.0 - _controller.value * 2, // Fade out slightly on press (1.0 -> 0.8)
+            child: child,
+          ),
+        ),
+        child: Container(
+          width: widget.isFullWidth ? double.infinity : null,
+          height: 56,
+          decoration: BoxDecoration(
+            gradient: widget.onPressed != null ? TomeGradients.primaryButton : null,
+            color: widget.onPressed == null ? TomeColors.glassWhiteLow : null,
+            borderRadius: TomeRadius.large,
+            boxShadow: widget.onPressed != null ? TomeShadows.glow : [],
+          ),
           child: Center(
-            child: isLoading
+            child: widget.isLoading
                 ? const SizedBox(
                     width: 24,
                     height: 24,
@@ -46,7 +100,7 @@ class PrimaryCTAButton extends StatelessWidget {
                     ),
                   )
                 : Text(
-                    label,
+                    widget.label,
                     style: TomeTextStyles.button,
                   ),
           ),
